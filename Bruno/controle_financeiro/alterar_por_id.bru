@@ -1,0 +1,20 @@
+meta {
+  name: alterar_por_id
+  type: http
+  seq: 9
+}
+
+put {
+  url: http://localhost:3000/movimentacoes/alterarMovimentacao/3
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "descricao":"Pagamento", 
+    "valor":"10.20", 
+    "tipo":"entrada", 
+    "id_tipo_pagamento":"1"
+  }
+}

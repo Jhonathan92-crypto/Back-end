@@ -1,0 +1,3 @@
+ mostrarStatus(){
+        console.log(HeroiMarvel);
+     }

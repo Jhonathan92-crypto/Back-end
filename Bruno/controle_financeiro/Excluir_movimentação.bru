@@ -1,0 +1,11 @@
+meta {
+  name: Excluir_movimentação
+  type: http
+  seq: 10
+}
+
+delete {
+  url: http://localhost:3000/movimentacoes/excluirMovimentacao/1
+  body: json
+  auth: inherit
+}

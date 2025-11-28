@@ -1,0 +1,17 @@
+meta {
+  name: incluir pagamento
+  type: http
+  seq: 12
+}
+
+post {
+  url: http://localhost:3000/TipoPagamentoRoutes/incluirPagamento
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome": "transferência bancária"
+  }
+}

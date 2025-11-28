@@ -1,0 +1,17 @@
+meta {
+  name: updatePagamento
+  type: http
+  seq: 13
+}
+
+put {
+  url: http://localhost:3000/TipoPagamentoRoutes/updatePagamento/3
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "nome_tipo_pagamento": "cheque"
+  }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do List</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <h1>Lista de Tarefas</h1>
+    <form action="/adicionar" method="POST">
+        <input type="text" name="titulo" placeholder="Nova tarefa" required>
+        <button type="submit">Adicionar</button>
+    </form>
+    <div class = "container">
+        <div class="coluna" id="Prevista">
+            <h2>Fazer</h2>
+            <% tarefas.forEach(tarefa =>{if (tarefa.status === 'Prevista'){ %>
+                <div class="tarefa" id="<%= tarefa.id %>" draggable="true">
+                    <span> <%= tarefa.titulo %></span>
+                    <button class="botao-excluir" data-id="<%= tarefa.id %>">X</button>
+                </div>
+           <% } }) %>
+        </div>
+        <div class="coluna" id="Fazendo">
+            <h2>Fazendo</h2>
+            <% tarefas.forEach(tarefa =>{if (tarefa.status === 'Fazendo'){ %>
+                <div class="tarefa" id="<%= tarefa.id %>" draggable="true">
+                    <span> <%= tarefa.titulo %></span>
+                    <button class="botao-excluir" data-id="<%= tarefa.id %>">X</button>
+                </div>
+           <% }}) %>
+        </div>
+        <div class="coluna" id="Concluida">
+            <h2>Prevista</h2>
+            <% tarefas.forEach(tarefa =>{if (tarefa.status === 'Concluida'){ %>
+                <div class="tarefa" id="<% tarefa.id %>" draggable="true">
+                    <span> <%= tarefa.titulo %></span>
+                    <button class="botao-excluir" data-id="<%= tarefa.id %>">X</button>
+                </div>
+           <% }}) %>
+        </div>
+    </div>
+    <script src="/js/interacoes.js"></script>
+</body>
+</html>
+
